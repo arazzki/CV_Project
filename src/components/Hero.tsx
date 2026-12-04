@@ -1,11 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, ChevronRight, Mail } from "lucide-react";
+import { ChevronRight, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import ShinyText from "./ShinyText";
-import StarBorder from "./StarBorder";
 
 const GithubIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -116,21 +115,11 @@ export default function Hero() {
             className="flex flex-wrap gap-3 pt-1"
           >
             <a
-              href="/resume.pdf"
-              className="bg-accent text-bg px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 hover:brightness-110 transition-all"
-            >
-              <Download size={16} /> Download CV
-            </a>
-            <StarBorder
-              as="a"
               href="#projects"
-              className="!p-0"
-              color="#34d399"
+              className="bg-accent text-bg min-h-11 px-5 rounded-lg font-semibold text-sm flex items-center gap-2 hover:brightness-110 transition-all"
             >
-              <span className="flex items-center gap-2 text-sm font-medium">
-                View Work <ChevronRight size={16} />
-              </span>
-            </StarBorder>
+              View Work <ChevronRight size={16} />
+            </a>
           </motion.div>
 
           <motion.div
