@@ -113,3 +113,14 @@ test("experience ringkas dua kolom", async ({ page }) => {
   await expect(page.locator("#experience ol > li")).toHaveCount(6);
   expect((await page.locator("#experience").boundingBox())!.height).toBeLessThan(900);
 });
+
+test("spotlight terlihat saat kartu di-hover", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const card = page.getByTestId("project-card").first();
+  await card.scrollIntoViewIfNeeded();
+  const glow = card.locator("> div.pointer-events-none").first();
+  await card.hover();
+  await expect(glow).toHaveCSS("opacity", "1");
+  await expect(glow).toHaveCSS("background-image", /radial-gradient/);
+});

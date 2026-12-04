@@ -15,7 +15,11 @@ export default function ProjectCard({ project }: { project: Project }) {
         featured && "md:flex-row",
       )}
     >
-      <Spotlight size={featured ? 360 : 260} className="from-accent/25 via-accent/10 to-transparent" />
+      {/* The component's own gradient relies on a variable Tailwind 4 does not set, so it is replaced here. */}
+      <Spotlight
+        size={featured ? 360 : 260}
+        className="z-[1] bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--accent)_30%,transparent),transparent_70%)]"
+      />
 
       <div
         className={cn(
