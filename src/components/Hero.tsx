@@ -30,16 +30,16 @@ export default function Hero() {
     } else if (isDeleting && displayText.length > 0) {
       timeout = setTimeout(() => setDisplayText(displayText.slice(0, -1)), 60);
     } else if (isDeleting && displayText.length === 0) {
-      setIsDeleting(false);
-      setRoleIdx((prev) => (prev + 1) % roles.length);
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIdx((prev) => (prev + 1) % roles.length);
+      }, 0);
     }
     return () => clearTimeout(timeout);
   }, [displayText, isDeleting, roleIdx, reduceMotion]);
 
   return (
-    <section
-      className="min-h-dvh flex items-center pt-24 pb-16 px-6 relative overflow-hidden"
-    >
+    <section className="min-h-dvh flex items-center pt-24 pb-16 px-6 relative overflow-hidden">
       <div className="absolute top-1/4 left-1/3 w-[30vw] h-[30vw] bg-accent/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">

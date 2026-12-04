@@ -7,20 +7,16 @@ A modern, interactive, and highly animated Curriculum Vitae / Portfolio website 
 ## ✨ Features
 
 - **Modern Glassmorphism UI:** Translucent cards, blurred backgrounds, and dark/emerald green theme for a professional yet cutting-edge look.
-- **Interactive 3D Elements:** Hero section features an interactive 3D tilting profile avatar that reacts to mouse movements.
-- **Fluid Animations:** Powered by `framer-motion` for smooth scroll reveals, stagger effects, and hover transitions.
-- **Dynamic React Bits Components:**
-  - **Chroma Grid:** Interactive spotlight masks applied to the project and experience sections.
-  - **Star Border:** Animated glowing borders highlighting the profile avatar and call-to-action buttons.
-  - **Logo Loop:** Infinite scrolling marquee displaying core technical competencies.
-  - **Shiny Text:** Shimmering animated text for availability badges.
+- **Readable First:** High-contrast text, keyboard navigation with a skip link, and reduced-motion support.
+- **Subtle Motion:** One-time scroll reveals powered by `framer-motion`.
+- **React Bits Components:** Logo Loop (technology marquee) and Shiny Text (availability badge).
 - **Fully Responsive:** Optimized for all devices from mobile screens to ultrawide desktop monitors.
 
 ## 🛠️ Tech Stack
 
 - **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
 - **Styling:** [Tailwind CSS 4](https://tailwindcss.com/)
-- **Animation:** [Framer Motion](https://www.framer.com/motion/) & GSAP
+- **Animation:** [Framer Motion](https://www.framer.com/motion/)
 - **Icons:** [Lucide React](https://lucide.dev/)
 - **Components:** [React Bits](https://reactbits.dev/)
 - **Language:** TypeScript
@@ -56,11 +52,17 @@ Make sure you have Node.js and npm installed on your machine.
 
 5. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
+### Tests
+
+```bash
+npm run test:e2e
+```
+
 ## 📂 Project Structure
 
 - `src/app/` - Next.js App Router layout, global styles, and main page assembler.
-- `src/components/` - Reusable UI components (Hero, Skills, Projects, Experience, Contact) and animated wrappers (ChromaWrapper, StarBorder).
-- `public/` - Static assets, images, and resume files.
+- `src/components/` - Reusable UI components (Hero, Skills, Projects, Experience, Contact) and shared helpers (Reveal, SocialIcons).
+- `public/` - Static assets and images.
 
 ## 🌐 Deployment
 

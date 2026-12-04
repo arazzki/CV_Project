@@ -84,3 +84,15 @@ test("gagal menyalin menampilkan alamat email", async ({ page }) => {
   await page.getByRole("button", { name: "Salin email" }).click();
   await expect(page.locator('#contact [role="status"]')).toContainText("@gmail.com");
 });
+
+test("share preview dan layar sempit", async ({ page, request }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  const og = page.locator('meta[property="og:image"]');
+  await expect(og).toHaveCount(1);
+  const url = new URL((await og.getAttribute("content"))!);
+  expect((await request.get(url.pathname + url.search)).headers()["content-type"]).toBe("image/png");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  const overflowing = await page.$$eval("#contact *, nav *, #projects *", (els) => els.filter((e) => e.getBoundingClientRect().right > 321 && e.getBoundingClientRect().width > 0).length);
+  expect(overflowing).toBe(0);
+});

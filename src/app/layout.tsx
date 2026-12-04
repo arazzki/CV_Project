@@ -18,6 +18,12 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Muhammad Ariq Azzaki — Full-stack Developer",
   description: "Portfolio of Muhammad Ariq Azzaki — Full-stack Developer, S1 Teknologi Informasi Universitas Telkom.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    title: "Muhammad Ariq Azzaki — Full-stack Developer",
+    description: "Portfolio of Muhammad Ariq Azzaki — Full-stack Developer, S1 Teknologi Informasi Universitas Telkom.",
+  },
 };
 
 export default function RootLayout({
