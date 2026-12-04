@@ -55,3 +55,32 @@ test("menu mobile bisa dipakai keyboard", async ({ page }) => {
   await expect(btn).toBeFocused();
   await expect(btn).toHaveAttribute("aria-expanded", "false");
 });
+
+test("sertifikat punya link verifikasi", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.getByTestId("cert-card");
+  await expect(cards).toHaveCount(3);
+  for (const c of await cards.all()) {
+    await expect(c.getByText("Verified")).toBeVisible();
+    await expect(c.locator("a")).toHaveAttribute("href", /^https:\/\/coursera\.org\/verify\//);
+  }
+});
+
+test("email bisa disalin", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Salin email" }).click();
+  await expect(page.locator('#contact [role="status"]')).toHaveText("Email disalin");
+  await expect(page.locator('a[href^="mailto:"][target]')).toHaveCount(0);
+});
+
+test("gagal menyalin menampilkan alamat email", async ({ page }) => {
+  await page.addInitScript(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error("denied"));
+  });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Salin email" }).click();
+  await expect(page.locator('#contact [role="status"]')).toContainText("@gmail.com");
+});
