@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import { Briefcase, Users } from "lucide-react";
 
 const professional = [
@@ -48,18 +48,17 @@ const organizational = [
 export default function Experience() {
   return (
     <section id="experience" className="py-24 px-6 max-w-5xl mx-auto">
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 1.2 }} className="mb-12">
+      <Reveal className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
           Work & <span className="text-accent">Experience</span>
         </h2>
-      </motion.div>
+      </Reveal>
 
       <div className="mb-14">
         <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6 flex items-center gap-2"><Briefcase size={14} aria-hidden="true" /> Professional</h3>
         <div className="relative border-l-2 border-surface-border ml-2 space-y-8">
           {professional.map((item, i) => (
-            <motion.div key={i} initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ delay: i * 0.3, duration: 1.2, ease: "easeOut" }}
-              className="relative pl-8">
+            <Reveal key={i} delay={i * 0.1} className="relative pl-8">
               <div className="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-accent/80 border-[3px] border-bg" />
               <div className="glass p-5 rounded-xl hover:border-accent/20 transition-colors">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 mb-2">
@@ -71,7 +70,7 @@ export default function Experience() {
                 </div>
                 <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -79,8 +78,7 @@ export default function Experience() {
         <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6 flex items-center gap-2"><Users size={14} aria-hidden="true" /> Organizations</h3>
         <div className="relative border-l-2 border-surface-border ml-2 space-y-8">
           {organizational.map((item, i) => (
-            <motion.div key={i} initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ delay: i * 0.3, duration: 1.2, ease: "easeOut" }}
-              className="relative pl-8">
+            <Reveal key={i} delay={i * 0.1} className="relative pl-8">
               <div className="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-accent/40 border-[3px] border-bg" />
               <div className="glass p-5 rounded-xl hover:border-accent/20 transition-colors">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 mb-2">
@@ -92,7 +90,7 @@ export default function Experience() {
                 </div>
                 <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>    </section>

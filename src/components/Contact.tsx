@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import { Mail, Send } from "lucide-react";
 
 const GithubIcon = () => (
@@ -47,32 +47,22 @@ const socials = [
 export default function Contact() {
   return (
     <section id="contact" className="py-24 px-6 max-w-5xl mx-auto relative z-10">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.1 }}
-        transition={{ duration: 1.2 }}
-        className="text-center mb-12"
-      >
+      <Reveal className="text-center mb-12">
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">
           Let&apos;s <span className="text-accent">Connect</span>
         </h2>
         <p className="text-muted text-sm max-w-lg mx-auto">
           Tertarik berkolaborasi atau sekadar ngobrol soal tech? Jangan ragu untuk menghubungi saya.
         </p>
-      </motion.div>
+      </Reveal>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {socials.map((social, idx) => (
-          <motion.a
-            key={social.label}
+          <Reveal key={social.label} delay={idx * 0.1}>
+          <a
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.1 }}
-            transition={{ delay: idx * 0.2, duration: 1.2, ease: "easeOut" }}
             className="glass p-5 rounded-2xl flex items-center gap-4 transition-all duration-300 group hover:border-accent/30"
           >
             <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform text-muted group-hover:text-accent">
@@ -83,7 +73,8 @@ export default function Contact() {
               <p className="text-text font-medium truncate text-sm">{social.value}</p>
             </div>
             <Send size={16} className="text-surface-border group-hover:text-accent transition-colors flex-shrink-0" />
-          </motion.a>
+          </a>
+          </Reveal>
         ))}
       </div>
     </section>

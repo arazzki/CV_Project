@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import { useState } from "react";
 import { ExternalLink, Bot, Newspaper, BarChart3, ScanLine, Code2 } from "lucide-react";
 
@@ -59,13 +59,7 @@ export default function Projects() {
   return (
     <section id="projects" className="py-24 relative z-10 px-6">
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.1 }}
-          transition={{ duration: 1.2 }}
-          className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6"
-        >
+        <Reveal className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
               Featured <span className="text-accent">Projects</span>
@@ -89,19 +83,12 @@ export default function Projects() {
               </button>
             ))}
           </div>
-        </motion.div>
+        </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProjects.map((project, idx) => {
               const Icon = project.icon;
               return (
-                <motion.div
-                  key={project.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.1 }}
-                  transition={{ delay: idx * 0.2, duration: 1.2, ease: "easeOut" }}
-                  className="glass rounded-2xl overflow-hidden group hover:border-accent/20 transition-all duration-300 flex flex-col"
-                >
+                <Reveal key={project.title} delay={idx * 0.1} className="glass rounded-2xl overflow-hidden group hover:border-accent/20 transition-all duration-300 flex flex-col">
                   <div className="h-32 bg-accent-dim p-6 relative flex items-center justify-center border-b border-surface-border">
                     <Icon
                       size={48}
@@ -152,7 +139,7 @@ export default function Projects() {
                       )}
                     </div>
                   </div>
-                </motion.div>
+                </Reveal>
               );
             })}
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Reveal from "./Reveal";
 import { Code2, Compass, Layers, Wrench } from "lucide-react";
 
 const skillsData = [
@@ -33,17 +33,16 @@ const skillsData = [
 export default function Skills() {
   return (
     <section id="skills" className="py-24 px-6 max-w-5xl mx-auto">
-      <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ duration: 1.2 }} className="mb-12">
+      <Reveal className="mb-12">
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
           Technical <span className="text-accent">Arsenal</span>
         </h2>
         <p className="text-muted text-sm mt-2">Teknologi yang saya gunakan sehari-hari.</p>
-      </motion.div>
+      </Reveal>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {skillsData.map((g, i) => (
-          <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ delay: i * 0.2, duration: 1.2, ease: "easeOut" }}
-            className={`glass p-6 rounded-2xl ${g.span} group hover:border-accent/20 transition-colors`}>
+          <Reveal key={i} delay={i * 0.1} className={`glass p-6 rounded-2xl ${g.span} group hover:border-accent/20 transition-colors`}>
             <div className="flex items-center gap-2 mb-5">
               <g.icon size={18} className="text-accent" aria-hidden="true" />
               <h3 className="text-sm font-semibold">{g.category}</h3>
@@ -55,7 +54,7 @@ export default function Skills() {
                 </span>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
         ))}
       </div>    </section>
   );

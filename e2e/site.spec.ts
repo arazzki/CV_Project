@@ -17,3 +17,15 @@ test.describe("perangkat sentuh", () => {
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim())).toBe("#a1a1aa");
   });
 });
+
+test("reduced motion: konten diam dan terbaca", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.getByTestId("hero-role")).toHaveText("Full-stack Developer");
+  await page.waitForTimeout(3000);
+  await expect(page.getByTestId("hero-role")).toHaveText("Full-stack Developer");
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
+  expect(errors).toEqual([]);
+});

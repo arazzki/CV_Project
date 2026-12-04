@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { ChevronRight, Lock, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
 import ShinyText from "./ShinyText";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const GithubIcon = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -25,12 +25,13 @@ const InstagramIcon = () => (
 const roles = ["Full-stack Developer", "Cloud Enthusiast", "Tech Explorer"];
 
 export default function Hero() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const reduceMotion = usePrefersReducedMotion();
   const [roleIdx, setRoleIdx] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState(roles[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    if (reduceMotion) return;
     const currentRole = roles[roleIdx];
     let timeout: NodeJS.Timeout;
     if (!isDeleting && displayText.length < currentRole.length) {
@@ -47,31 +48,20 @@ export default function Hero() {
       setRoleIdx((prev) => (prev + 1) % roles.length);
     }
     return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, roleIdx]);
-
-  const handleMouseMove = (e: ReactMouseEvent) => {
-    const x = (e.clientX / window.innerWidth) * 2 - 1;
-    const y = (e.clientY / window.innerHeight) * 2 - 1;
-    setMousePos({ x, y });
-  };
+  }, [displayText, isDeleting, roleIdx, reduceMotion]);
 
   return (
     <section
-      onMouseMove={handleMouseMove}
       className="min-h-screen flex items-center pt-36 pb-16 px-6 relative overflow-hidden"
     >
-      <motion.div
-        animate={{ x: mousePos.x * 60, y: mousePos.y * 60 }}
-        transition={{ type: "spring", stiffness: 40, damping: 20 }}
-        className="absolute top-1/4 left-1/3 w-[30vw] h-[30vw] bg-accent/10 blur-[120px] rounded-full pointer-events-none"
-      />
+      <div className="absolute top-1/4 left-1/3 w-[30vw] h-[30vw] bg-accent/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         <div className="col-span-1 lg:col-span-7 space-y-7">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2 }}
+            transition={{ duration: 0.5 }}
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-xs font-medium mb-8">
               <span className="relative flex h-2 w-2">
@@ -80,7 +70,7 @@ export default function Hero() {
               </span>
               <ShinyText
                 text="Open to opportunities"
-                disabled={false}
+                disabled={reduceMotion}
                 speed={3}
                 className="text-accent"
               />
@@ -90,16 +80,19 @@ export default function Hero() {
               Muhammad Ariq Azzaki
             </h1>
 
-            <h2 className="text-lg md:text-xl font-mono text-muted h-7">
-              {displayText}
-              <span className="text-accent animate-pulse">_</span>
-            </h2>
+            <p className="text-lg md:text-xl font-mono text-muted h-7">
+              <span aria-hidden="true">
+                <span data-testid="hero-role">{reduceMotion ? roles[0] : displayText}</span>
+                <span className="text-accent animate-pulse">_</span>
+              </span>
+              <span className="sr-only">{roles.join(", ")}</span>
+            </p>
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.15 }}
             className="text-muted max-w-xl leading-relaxed"
           >
             Mahasiswa S1 Teknologi Informasi di Universitas Telkom yang
@@ -111,7 +104,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-wrap gap-3 pt-1"
           >
             <a
@@ -125,7 +118,7 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 0.45 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             className="flex gap-3 pt-3"
           >
             {[
@@ -169,12 +162,9 @@ export default function Hero() {
           className="col-span-1 lg:col-span-5"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.3, delay: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <motion.div
-            style={{ rotateX: mousePos.y * -8, rotateY: mousePos.x * 8 }}
-            className="w-full max-w-xs mx-auto relative mb-14"
-          >
+          <div className="w-full max-w-xs mx-auto relative mb-14">
             <div className="glass rounded-2xl overflow-hidden p-1">
               <div className="w-full aspect-[4/5] rounded-xl overflow-hidden relative bg-[#151515]">
                 <img
@@ -209,7 +199,7 @@ export default function Hero() {
                 </p>
               </div>
             </motion.div>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
