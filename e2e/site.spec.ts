@@ -96,3 +96,13 @@ test("share preview dan layar sempit", async ({ page, request }) => {
   const overflowing = await page.$$eval("#contact *, nav *, #projects *", (els) => els.filter((e) => e.getBoundingClientRect().right > 321 && e.getBoundingClientRect().width > 0).length);
   expect(overflowing).toBe(0);
 });
+
+test("kartu proyek", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.getByTestId("project-card");
+  await expect(cards).toHaveCount(4);
+  await expect(page.locator("#projects button")).toHaveCount(0);
+  for (const c of await cards.all()) await expect(c.getByRole("link")).toHaveAttribute("href", /^https:\/\/github\.com\//);
+  await page.locator("#projects").scrollIntoViewIfNeeded();
+  expect(await page.$$eval("#projects img", (i) => i.filter((x) => (x as HTMLImageElement).complete && !(x as HTMLImageElement).naturalWidth).length)).toBe(0);
+});
