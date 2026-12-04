@@ -106,3 +106,10 @@ test("kartu proyek", async ({ page }) => {
   await page.locator("#projects").scrollIntoViewIfNeeded();
   expect(await page.$$eval("#projects img", (i) => i.filter((x) => (x as HTMLImageElement).complete && !(x as HTMLImageElement).naturalWidth).length)).toBe(0);
 });
+
+test("experience ringkas dua kolom", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.locator("#experience ol > li")).toHaveCount(6);
+  expect((await page.locator("#experience").boundingBox())!.height).toBeLessThan(900);
+});

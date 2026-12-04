@@ -1,7 +1,7 @@
 "use client";
 
 import Reveal from "./Reveal";
-import { Briefcase, Users } from "lucide-react";
+import { Briefcase, Users, type LucideIcon } from "lucide-react";
 
 const professional = [
   {
@@ -45,6 +45,29 @@ const organizational = [
   },
 ];
 
+type Item = { role: string; org: string; period: string; desc: string };
+
+function Timeline({ title, icon: Icon, items }: { title: string; icon: LucideIcon; items: Item[] }) {
+  return (
+    <Reveal>
+      <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-5 flex items-center gap-2">
+        <Icon size={14} aria-hidden="true" /> {title}
+      </h3>
+      <ol className="relative border-l border-surface-border ml-1.5 space-y-6">
+        {items.map((item) => (
+          <li key={`${item.org}-${item.role}`} className="relative pl-6">
+            <span aria-hidden="true" className="absolute -left-[6.5px] top-1.5 w-3 h-3 rounded-full bg-accent ring-4 ring-bg" />
+            <p className="text-xs font-mono text-muted mb-1">{item.period}</p>
+            <h4 className="font-semibold leading-snug">{item.role}</h4>
+            <p className="text-accent text-sm">{item.org}</p>
+            <p className="text-sm text-muted leading-relaxed mt-1">{item.desc}</p>
+          </li>
+        ))}
+      </ol>
+    </Reveal>
+  );
+}
+
 export default function Experience() {
   return (
     <section id="experience" className="py-24 px-6 max-w-5xl mx-auto">
@@ -54,45 +77,10 @@ export default function Experience() {
         </h2>
       </Reveal>
 
-      <div className="mb-14">
-        <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6 flex items-center gap-2"><Briefcase size={14} aria-hidden="true" /> Professional</h3>
-        <div className="relative border-l-2 border-surface-border ml-2 space-y-8">
-          {professional.map((item, i) => (
-            <Reveal key={i} delay={i * 0.1} className="relative pl-8">
-              <div className="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-accent/80 border-[3px] border-bg" />
-              <div className="glass p-5 rounded-xl hover:border-accent/20 transition-colors">
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 mb-2">
-                  <div>
-                    <h4 className="font-semibold">{item.role}</h4>
-                    <p className="text-accent text-sm">{item.org}</p>
-                  </div>
-                  <span className="text-xs font-mono text-muted bg-white/5 px-2.5 py-1 rounded-md self-start">{item.period}</span>
-                </div>
-                <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <Timeline title="Professional" icon={Briefcase} items={professional} />
+        <Timeline title="Organizations" icon={Users} items={organizational} />
       </div>
-      <div>
-        <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6 flex items-center gap-2"><Users size={14} aria-hidden="true" /> Organizations</h3>
-        <div className="relative border-l-2 border-surface-border ml-2 space-y-8">
-          {organizational.map((item, i) => (
-            <Reveal key={i} delay={i * 0.1} className="relative pl-8">
-              <div className="absolute -left-[9px] top-3 w-4 h-4 rounded-full bg-accent/40 border-[3px] border-bg" />
-              <div className="glass p-5 rounded-xl hover:border-accent/20 transition-colors">
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-1 mb-2">
-                  <div>
-                    <h4 className="font-semibold">{item.role}</h4>
-                    <p className="text-accent/70 text-sm">{item.org}</p>
-                  </div>
-                  <span className="text-xs font-mono text-muted bg-white/5 px-2.5 py-1 rounded-md self-start">{item.period}</span>
-                </div>
-                <p className="text-sm text-muted leading-relaxed">{item.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>    </section>
+    </section>
   );
 }
