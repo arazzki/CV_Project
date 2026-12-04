@@ -5,3 +5,15 @@ test("semua link unduhan CV bisa diambil", async ({ page, request }) => {
   for (const a of await page.locator('a[href$=".pdf"]').all())
     expect((await request.get((await a.getAttribute("href"))!)).status()).toBe(200);
 });
+
+test.describe("perangkat sentuh", () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 812 } });
+
+  test("tidak ada filter peredup dan emoji", async ({ page }) => {
+    await page.goto("/");
+    const dimmed = await page.$$eval("*", (els) => els.filter((e) => getComputedStyle(e).backdropFilter.includes("grayscale")).length);
+    expect(dimmed).toBe(0);
+    expect((await page.locator("section").allInnerTexts()).join("\n")).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--text-muted").trim())).toBe("#a1a1aa");
+  });
+});

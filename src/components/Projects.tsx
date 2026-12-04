@@ -1,6 +1,5 @@
 "use client";
 
-import ChromaWrapper from "./ChromaWrapper";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ExternalLink, Bot, Newspaper, BarChart3, ScanLine, Code2 } from "lucide-react";
@@ -91,7 +90,6 @@ export default function Projects() {
             ))}
           </div>
         </motion.div>
-        <ChromaWrapper>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredProjects.map((project, idx) => {
               const Icon = project.icon;
@@ -109,7 +107,7 @@ export default function Projects() {
                       size={48}
                       className="text-accent/40 group-hover:text-accent/80 group-hover:scale-110 transition-all duration-500"
                     />
-                    <span className="absolute top-4 left-4 bg-bg/50 backdrop-blur-md text-text text-[10px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md">
+                    <span className="absolute top-4 left-4 bg-bg/50 backdrop-blur-md text-text text-xs uppercase tracking-wider font-semibold px-2.5 py-1 rounded-md">
                       {project.category}
                     </span>
                   </div>
@@ -128,7 +126,7 @@ export default function Projects() {
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-[10px] font-mono text-muted bg-white/5 px-2 py-1 rounded-md border border-white/5"
+                            className="text-xs font-mono text-muted bg-white/5 px-2 py-1 rounded-md border border-white/5"
                           >
                             {tag}
                           </span>
@@ -158,7 +156,6 @@ export default function Projects() {
               );
             })}
           </div>
-        </ChromaWrapper>
       </div>
     </section>
   );

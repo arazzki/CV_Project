@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronRight, Mail } from "lucide-react";
+import { ChevronRight, Lock, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import ShinyText from "./ShinyText";
@@ -199,9 +199,9 @@ export default function Hero() {
               }}
               className="absolute -bottom-8 -right-3 glass px-4 py-2.5 rounded-xl flex items-center gap-3 shadow-lg z-20"
             >
-              <span className="text-xl">🔐</span>
+              <Lock size={20} className="text-accent" aria-hidden="true" />
               <div>
-                <p className="text-[10px] text-muted font-medium uppercase tracking-wider">
+                <p className="text-xs text-muted font-medium uppercase tracking-wider">
                   Exploring
                 </p>
                 <p className="text-sm text-text font-semibold">

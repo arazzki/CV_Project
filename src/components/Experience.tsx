@@ -1,7 +1,7 @@
 "use client";
 
-import ChromaWrapper from "./ChromaWrapper";
 import { motion } from "framer-motion";
+import { Briefcase, Users } from "lucide-react";
 
 const professional = [
   {
@@ -54,9 +54,8 @@ export default function Experience() {
         </h2>
       </motion.div>
 
-      <ChromaWrapper>
       <div className="mb-14">
-        <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6">💼 Professional</h3>
+        <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6 flex items-center gap-2"><Briefcase size={14} aria-hidden="true" /> Professional</h3>
         <div className="relative border-l-2 border-surface-border ml-2 space-y-8">
           {professional.map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ delay: i * 0.3, duration: 1.2, ease: "easeOut" }}
@@ -77,7 +76,7 @@ export default function Experience() {
         </div>
       </div>
       <div>
-        <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6">🎓 Organizations</h3>
+        <h3 className="text-xs font-mono text-accent uppercase tracking-widest mb-6 flex items-center gap-2"><Users size={14} aria-hidden="true" /> Organizations</h3>
         <div className="relative border-l-2 border-surface-border ml-2 space-y-8">
           {organizational.map((item, i) => (
             <motion.div key={i} initial={{ opacity: 0, x: -15 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ delay: i * 0.3, duration: 1.2, ease: "easeOut" }}
@@ -96,7 +95,6 @@ export default function Experience() {
             </motion.div>
           ))}
         </div>
-      </div></ChromaWrapper>
-    </section>
+      </div>    </section>
   );
 }

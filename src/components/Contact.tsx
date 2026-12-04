@@ -79,7 +79,7 @@ export default function Contact() {
               {social.isLucide ? <Mail size={20} /> : <social.Icon />}
             </div>
             <div className="flex-grow min-w-0">
-              <p className="text-[10px] text-muted font-bold uppercase tracking-widest">{social.label}</p>
+              <p className="text-xs text-muted font-bold uppercase tracking-widest">{social.label}</p>
               <p className="text-text font-medium truncate text-sm">{social.value}</p>
             </div>
             <Send size={16} className="text-surface-border group-hover:text-accent transition-colors flex-shrink-0" />

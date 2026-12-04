@@ -1,30 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
-import ChromaWrapper from "./ChromaWrapper";
+import { Code2, Compass, Layers, Wrench } from "lucide-react";
 
 const skillsData = [
   {
     category: "Languages",
-    icon: "💻",
+    icon: Code2,
     items: ["C++", "Golang", "JavaScript", "TypeScript", "Python", "HTML/CSS"],
     span: "md:col-span-2",
   },
   {
     category: "Frameworks & Libraries",
-    icon: "⚡",
+    icon: Layers,
     items: ["React.js", "Next.js", "Flutter", "Tailwind CSS", "Electron", "Node.js"],
     span: "md:col-span-1",
   },
   {
     category: "DevOps & Tools",
-    icon: "🛠",
+    icon: Wrench,
     items: ["Git", "Docker", "PostgreSQL"],
     span: "md:col-span-1",
   },
   {
     category: "Currently Exploring",
-    icon: "🚀",
+    icon: Compass,
     items: ["Cloud Computing", "Ethical Hacking", "SAP ERP"],
     span: "md:col-span-2",
   },
@@ -40,12 +40,12 @@ export default function Skills() {
         <p className="text-muted text-sm mt-2">Teknologi yang saya gunakan sehari-hari.</p>
       </motion.div>
 
-      <ChromaWrapper><div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {skillsData.map((g, i) => (
           <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.1 }} transition={{ delay: i * 0.2, duration: 1.2, ease: "easeOut" }}
             className={`glass p-6 rounded-2xl ${g.span} group hover:border-accent/20 transition-colors`}>
             <div className="flex items-center gap-2 mb-5">
-              <span className="text-xl">{g.icon}</span>
+              <g.icon size={18} className="text-accent" aria-hidden="true" />
               <h3 className="text-sm font-semibold">{g.category}</h3>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -57,7 +57,6 @@ export default function Skills() {
             </div>
           </motion.div>
         ))}
-      </div></ChromaWrapper>
-    </section>
+      </div>    </section>
   );
 }

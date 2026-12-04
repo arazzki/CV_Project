@@ -1,27 +1,26 @@
 "use client";
 
-import ChromaWrapper from "./ChromaWrapper";
 import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import { Award, Network, ShieldCheck, Sparkles } from "lucide-react";
 
 const certifications = [
   {
     title: "Google Cybersecurity Professional Certificate",
     issuer: "Google",
     platform: "Coursera",
-    icon: "🛡️",
+    icon: ShieldCheck,
   },
   {
     title: "Google AI Certificate",
     issuer: "Google",
     platform: "Coursera",
-    icon: "🤖",
+    icon: Sparkles,
   },
   {
     title: "Network Security",
     issuer: "Coursera",
     platform: "Coursera",
-    icon: "🌐",
+    icon: Network,
   },
 ];
 
@@ -40,7 +39,7 @@ export default function Certifications() {
         </h2>
       </motion.div>
 
-      <ChromaWrapper><div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {certifications.map((cert, idx) => (
           <motion.div
             key={idx}
@@ -54,10 +53,10 @@ export default function Certifications() {
 
             <div className="p-6 flex flex-col h-full">
               <div className="flex items-start justify-between mb-5">
-                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                  {cert.icon}
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:scale-110 transition-transform">
+                  <cert.icon size={22} aria-hidden="true" />
                 </div>
-                <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-md">
+                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-accent bg-accent/10 px-2.5 py-1 rounded-md">
                   <Award size={12} />
                   Verified
                 </div>
@@ -67,17 +66,16 @@ export default function Certifications() {
               </h3>
               <div className="mt-auto pt-4 border-t border-surface-border flex items-center justify-between">
                 <div>
-                  <p className="text-[10px] text-muted uppercase tracking-wider">Issued by</p>
+                  <p className="text-xs text-muted uppercase tracking-wider">Issued by</p>
                   <p className="text-xs text-text font-medium">{cert.issuer}</p>
                 </div>
-                <span className="text-[10px] text-muted bg-white/5 px-2 py-1 rounded-md border border-white/5">
+                <span className="text-xs text-muted bg-white/5 px-2 py-1 rounded-md border border-white/5">
                   {cert.platform}
                 </span>
               </div>
             </div>
           </motion.div>
         ))}
-      </div></ChromaWrapper>
-    </section>
+      </div>    </section>
   );
 }
