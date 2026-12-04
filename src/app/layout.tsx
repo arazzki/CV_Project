@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable} scroll-smooth antialiased`}>
+    <html lang="id" className={`${jakarta.variable} ${jetbrains.variable} scroll-smooth antialiased`}>
       <body className="min-h-screen font-sans">
         <MotionProvider>{children}</MotionProvider>
       </body>

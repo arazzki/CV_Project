@@ -1,34 +1,7 @@
 "use client";
 
 import Reveal from "./Reveal";
-import { Code2, Compass, Layers, Wrench } from "lucide-react";
-
-const skillsData = [
-  {
-    category: "Languages",
-    icon: Code2,
-    items: ["C++", "Golang", "JavaScript", "TypeScript", "Python", "HTML/CSS"],
-    span: "md:col-span-2",
-  },
-  {
-    category: "Frameworks & Libraries",
-    icon: Layers,
-    items: ["React.js", "Next.js", "Flutter", "Tailwind CSS", "Electron", "Node.js"],
-    span: "md:col-span-1",
-  },
-  {
-    category: "DevOps & Tools",
-    icon: Wrench,
-    items: ["Git", "Docker", "PostgreSQL"],
-    span: "md:col-span-1",
-  },
-  {
-    category: "Currently Exploring",
-    icon: Compass,
-    items: ["Cloud Computing", "Ethical Hacking", "SAP ERP"],
-    span: "md:col-span-2",
-  },
-];
+import { skillGroups } from "@/data/skills";
 
 export default function Skills() {
   return (
@@ -41,7 +14,7 @@ export default function Skills() {
       </Reveal>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {skillsData.map((g, i) => (
+        {skillGroups.map((g, i) => (
           <Reveal key={i} delay={i * 0.1} className={`glass p-6 rounded-2xl ${g.span} group hover:border-accent/20 transition-colors`}>
             <div className="flex items-center gap-2 mb-5">
               <g.icon size={18} className="text-accent" aria-hidden="true" />
