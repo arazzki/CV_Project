@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const professional = [
   {
-    role: "SAP FI/CO Consultant — Intern",
+    role: "SAP FI/CO Consultant - Intern",
     org: "PT. Insaba",
     period: "2025",
     desc: "Mendukung stabilisasi sistem dan penutupan buku akhir periode. Menghubungkan proses bisnis keuangan dengan sistem SAP ERP.",
@@ -14,7 +14,7 @@ const professional = [
     role: "Bootcamp Ethical Hacking",
     org: "MBC LAB",
     period: "2024",
-    desc: "Mempelajari fundamental ethical hacking — reconnaissance, vulnerability scanning, hingga exploitation dasar.",
+    desc: "Mempelajari fundamental ethical hacking - reconnaissance, vulnerability scanning, hingga exploitation dasar.",
   },
 ];
 
